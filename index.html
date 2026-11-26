@@ -200,6 +200,13 @@ details.sec[open]>summary::after{content:"–"}
 .toast{position:fixed;left:50%;bottom:calc(22px + var(--bbar) + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:80;background:#262b36;border:1px solid #3a4150;color:var(--ui-text);padding:10px 16px;border-radius:10px;font-size:13px;box-shadow:0 14px 40px -12px #000;max-width:calc(100% - 32px);text-align:center}
 .pbar{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:50;display:none;gap:6px;align-items:center;background:rgba(23,26,32,.92);border:1px solid var(--ui-line);border-radius:14px;padding:5px;box-shadow:0 14px 40px -12px #000;backdrop-filter:blur(8px)}
 .confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:95}
+.mv-list{display:grid;gap:6px;max-height:52vh;overflow:auto;margin:4px 0}
+.mv{display:flex;gap:12px;align-items:center;text-align:left;width:100%;border:1px solid var(--ui-line);background:var(--ui-raise);border-radius:10px;padding:10px 12px;cursor:pointer;color:var(--ui-soft)}
+.mv:hover{border-color:var(--ui-accent)}
+.mv.cur{border-color:var(--ui-accent);opacity:.7;cursor:default}
+.mv-n{width:26px;height:26px;border-radius:50%;background:#0d0f13;display:grid;place-items:center;font-size:12px;font-variant-numeric:tabular-nums;flex:none}
+.mv-t{min-width:0;display:flex;flex-direction:column;font-size:12px;color:var(--ui-muted)}
+.mv-t b{color:var(--ui-text);font-size:13px}
 .file-hidden{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 
 /* pré-visualização */
@@ -346,6 +353,11 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 const fmt=(v,d)=>Number.isFinite(+v)?Number(v).toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d}):"—";
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+/* IndexedDB guarda muito mais que o localStorage (fotos incluídas) */
+const IDB={open(){return this.p||(this.p=new Promise((res,rej)=>{try{const r=indexedDB.open("estudio-bea",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))},
+  async get(k){const d=await this.open();return new Promise((res,rej)=>{const q=d.transaction("kv").objectStore("kv").get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})},
+  async set(k,v){const d=await this.open();return new Promise((res,rej)=>{const tx=d.transaction("kv","readwrite");tx.objectStore("kv").put(v,k);tx.oncomplete=()=>res(true);tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error)})}};
+function storeSet(k,v){try{localStorage.setItem(k,v);return true}catch(e){try{localStorage.removeItem(k)}catch(_){}return false}}
 function getDeep(o,path){return path.split(".").reduce((a,k)=>a==null?a:a[k],o)}
 function setDeep(o,path,v){const ks=path.split(".");let a=o;for(let i=0;i<ks.length-1;i++){if(a[ks[i]]==null)a[ks[i]]={};a=a[ks[i]]}a[ks[ks.length-1]]=v}
 function rng(seed){let s=seed;return()=>{s=(s*9301+49297)%233280;return s/233280}}
@@ -1046,7 +1058,7 @@ function renderBar(){
   const b=selId&&findB(selId);
   if(!b){bar.innerHTML=B("add","plus","Adicionar","hot")+B("visual","palette","Visual")+B("preview","eye","Ver site")+B("more","more","Mais");return}
   const i=idxB(b.id);
-  bar.innerHTML=B("up","up","Subir","",i===0)+B("down","down","Descer","",i===state.blocks.length-1)+B("adjust","sliders","Ajustar","hot")+B("dup","copy","Duplicar")+B("del","trash","Excluir","danger")+B("done","check","Pronto");
+  bar.innerHTML=B("up","up","Subir","",i===0)+B("down","down","Descer","",i===state.blocks.length-1)+B("move","grip","Mover")+B("adjust","sliders","Ajustar","hot")+B("dup","copy","Duplicar")+B("del","trash","Excluir","danger")+B("done","check","Pronto");
 }
 $("#bbar").addEventListener("click",e=>{
   const btn=e.target.closest("[data-bb]");if(!btn)return;const a=btn.dataset.bb;
@@ -1056,6 +1068,7 @@ $("#bbar").addEventListener("click",e=>{
   if(a==="more"){openMenu(btn);return}
   if(a==="adjust"){openSheet("props");scrollToSel();return}
   if(a==="done"){closeSheets();select(null);return}
+  if(a==="move"){moveDialog();return}
   if(selId)blockAct(a,selId);
 });
 function openSheet(which){closeMenu();const el=which==="lib"?$("#lib"):$("#props");const other=which==="lib"?$("#props"):$("#lib");other.classList.remove("open");el.classList.add("open");el.scrollTop=0}
@@ -1141,7 +1154,7 @@ function blockPanel(b){
   <div class="sec">${editable?`<div class="note">${ic("pencil")} Para mudar os textos, ${isPhone()?"toque":"clique"} neles direto no site e escreva.</div>`:""}${c?`<h3>Conteúdo</h3>${c}`:""}</div>
   <details class="sec" open><summary>Aparência</summary>${look}</details>
   <details class="sec"><summary>Onde aparece</summary>${F_.toggle("Esconder no celular",S+"hideM",s.hideM)}${F_.toggle("Esconder no computador",S+"hideD",s.hideD)}</details>
-  <div class="sec"><div class="acts"><button type="button" class="ib" data-act="up">${ic("up")}Subir</button><button type="button" class="ib" data-act="down">${ic("down")}Descer</button><button type="button" class="ib" data-act="dup">${ic("copy")}Duplicar</button><button type="button" class="ib danger" data-act="del">${ic("trash")}Excluir</button><button type="button" class="ib" data-act="cstyle">${ic("brush")}Copiar estilo</button><button type="button" class="ib" data-act="pstyle"${styleClip?"":" disabled"}>${ic("paste")}Colar estilo</button></div></div>`;
+  <div class="sec"><div class="acts"><button type="button" class="ib" data-act="up">${ic("up")}Subir</button><button type="button" class="ib" data-act="down">${ic("down")}Descer</button><button type="button" class="ib" data-act="move">${ic("grip")}Mover para…</button><button type="button" class="ib" data-act="dup">${ic("copy")}Duplicar</button><button type="button" class="ib danger" data-act="del">${ic("trash")}Excluir</button><button type="button" class="ib" data-act="cstyle">${ic("brush")}Copiar estilo</button><button type="button" class="ib" data-act="pstyle"${styleClip?"":" disabled"}>${ic("paste")}Colar estilo</button></div></div>`;
 }
 
 /* ================================================================== alterações */
@@ -1161,6 +1174,7 @@ function addBlock(type,index){
 }
 function blockAct(act,id){
   const i=idxB(id);if(i<0)return;const b=state.blocks[i];
+  if(act==="move"){moveDialog();return}
   if(act==="del"){state.blocks.splice(i,1);selId=null;closeSheets();renderAll();commit();toast("Bloco excluído. O botão ↶ lá em cima desfaz.");return}
   if(act==="cstyle"){styleClip=clone(b.style);delete styleClip.width;delete styleClip.hideM;delete styleClip.hideD;renderPanelKeep();toast("Estilo copiado. Agora selecione outro bloco e toque em “Colar estilo”.");return}
   if(act==="pstyle"){if(!styleClip)return;Object.assign(b.style,clone(styleClip));renderCanvas();renderPanelKeep();commit();toast("Estilo colado.");return}
@@ -1170,6 +1184,15 @@ function blockAct(act,id){
   renderAll();commit();scrollToSel();
 }
 
+function blockLabel(b){const p=b.props;const t=p.title||p.text||p.logo||p.label||p.name||(STATS[p.stat]&&STATS[p.stat].label)||"";return String(t).replace(/\s+/g," ").slice(0,42)}
+function moveDialog(){
+  const id=selId,from=idxB(id);if(from<0)return;
+  const rows=state.blocks.map((b,i)=>`<button type="button" class="mv${i===from?" cur":""}" data-mv="${i}"${i===from?" disabled":""}><span class="mv-n">${i+1}</span><span class="mv-t"><b>${esc(DEFS[b.type].name)}${i===from?" · este":""}</b>${esc(blockLabel(b))}</span></button>`).join("");
+  openModal(`<h2>Mover para onde?</h2><p>Toque na posição onde o bloco deve ficar.</p><div class="mv-list">${rows}</div><div class="row"><button class="ib line" data-close>Cancelar</button></div>`,()=>{
+    document.querySelector(".mv-list").addEventListener("click",e=>{const r=e.target.closest("[data-mv]");if(!r)return;const to=+r.dataset.mv;const [b]=state.blocks.splice(from,1);state.blocks.splice(to,0,b);closeModal();renderAll();commit();scrollToSel();toast(`Movido para a posição ${to+1}.`)});
+    const cur=document.querySelector(".mv.cur");if(cur)cur.scrollIntoView({block:"center"});
+  });
+}
 /* painel: eventos */
 const props=$("#props");
 props.addEventListener("input",e=>{
@@ -1336,12 +1359,19 @@ const STATUS={
   pending:["busy","Alterações ainda não salvas"],saving:["busy","Salvando…"],saved:["ok","Tudo salvo"],
   readonly:["bad","Só visualização: peça acesso de edição para salvar"],offline:["bad","Sem conexão: salvando só neste aparelho"],
   nocloud:["bad","Salvo só neste aparelho: entre na sua conta ou peça acesso de edição para salvar de verdade"],
-  toobig:["bad","Design grande demais: use fotos menores"],error:["bad","Não deu para salvar agora. Tento de novo na próxima mudança"]
+  toobig:["bad","Design grande demais: use fotos menores"],full:["bad","NÃO SALVOU: o espaço deste aparelho acabou. Mande o design e use fotos menores"],error:["bad","Não deu para salvar agora. Tento de novo na próxima mudança"]
 };
 let statusText="";
 function setStatus(k){const [c,t]=STATUS[k];const el=$("#status");el.className="status "+c;el.querySelector("span").textContent=t;el.title=t;statusText=t}
 $("#status").addEventListener("click",()=>{if(isPhone())toast(statusText)});
-function saveLocal(unsaved){store(KEY,JSON.stringify({state,updatedAt:Date.now(),unsaved:!!unsaved}))}
+let localFull=false,warnedFull=false;
+function saveLocal(unsaved){
+  const json=JSON.stringify({state,updatedAt:Date.now(),unsaved:!!unsaved}),okLS=storeSet(KEY,json);
+  const done=ok=>{if(ok){if(localFull){localFull=false;if(!docRef)setStatus("local")}return}
+    localFull=true;if(docRef&&canWrite)return;setStatus("full");
+    if(!warnedFull){warnedFull=true;openModal(`<h2>O espaço acabou</h2><p>Este aparelho não tem mais espaço para guardar o design, então <b>a última mudança não foi salva</b>. Normalmente são as fotos que ocupam mais.</p><p>Para não perder nada: mande o design agora e troque algumas fotos por imagens prontas ou fotos menores.</p><div class="row"><button class="ib line" data-close>Entendi</button><button class="ib primary" id="mShare">Mandar o design</button></div>`,()=>{$("#mShare").onclick=()=>{closeModal();shareDesign()}})}};
+  IDB.set(KEY,json).then(()=>done(true),()=>done(okLS));
+}
 function scheduleSave(){dirty=true;saveLocal(!!docRef);if(docRef&&canWrite){setStatus("pending");clearTimeout(saveT);saveT=setTimeout(saveNow,1200)}else{setStatus(docRef?"readonly":mode==="offline"?"offline":mode==="nocloud"?"nocloud":"local");dirty=false}}
 async function saveNow(retry){
   if(!docRef||!canWrite)return;
@@ -1391,6 +1421,7 @@ async function initCloud(){
   },err=>{clearTimeout(timer);mode="offline";setStatus("offline")});
 }
 function readLocal(){try{const r=JSON.parse(store(KEY)||"null");return r&&r.state?r:null}catch(e){return null}}
+function readIDB(){return Promise.race([IDB.get(KEY).then(v=>{try{const r=JSON.parse(v||"null");return r&&r.state?r:null}catch(e){return null}}),new Promise(r=>setTimeout(()=>r(null),1500))]).catch(()=>null)}
 
 /* ================================================================== baixar / copiar */
 let downloads=null;
@@ -1501,12 +1532,14 @@ $("#devMob").addEventListener("click",()=>setDevice(true));
 
 /* ================================================================== início */
 paintIcons();renderLib();
-(function boot(){
-  const local=readLocal();
+(async function boot(){
+  let local=readLocal();
   state=normalize(local?local.state:sampleState());
   hist=[JSON.stringify(state)];hi=0;updUndo();
   renderAll();setStatus("opening");
   if(!store("estudio-bea-satelite-welcome"))setTimeout(showWelcome,350);
+  const deep=await readIDB();
+  if(deep&&(!local||deep.updatedAt>local.updatedAt)&&hi===0){local=deep;state=normalize(deep.state);hist=[JSON.stringify(state)];hi=0;updUndo();renderAll()}
   initCloud();
 })();
 </script>
