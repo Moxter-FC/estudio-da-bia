@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="author" content="Bea">
-<meta name="description" content="Estúdio da Bea: o editor onde a Bea desenha o site do nosso satélite CanSat.">
+<meta name="description" content="Estúdio da Bea: o editor onde a Bea desenha o site do Peter, o nosso satélite.">
 <meta name="theme-color" content="#171a20">
 <meta property="og:title" content="Estúdio da Bea">
-<meta property="og:description" content="O editor onde a Bea desenha o site do nosso satélite CanSat.">
+<meta property="og:description" content="O editor onde a Bea desenha o site do Peter, o nosso satélite.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ff6fa3%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%237a6bff%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22url%28%23g%29%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2243%22%20font-family%3D%22Arial%20Rounded%20MT%20Bold%2CArial%2Csans-serif%22%20font-size%3D%2232%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EB%3C/text%3E%3C/svg%3E">
 <style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Estúdio da Bea</title>
@@ -264,7 +264,7 @@ details.sec[open]>summary::after{content:"–"}
 <body>
 <div class="app" id="app">
   <header class="top">
-    <div class="brand"><span class="brand-mark" aria-hidden="true">B</span><span>Estúdio da Bea<small>site do satélite</small></span></div>
+    <div class="brand"><span class="brand-mark" aria-hidden="true">B</span><span>Estúdio da Bea<small>site do Peter</small></span></div>
     <span class="sep hide-sm"></span>
     <button class="ib" id="btnUndo" title="Desfazer (Ctrl+Z)" aria-label="Desfazer"><svg data-i="undo"></svg></button>
     <button class="ib" id="btnRedo" title="Refazer (Ctrl+Y)" aria-label="Refazer"><svg data-i="redo"></svg></button>
@@ -287,7 +287,7 @@ details.sec[open]>summary::after{content:"–"}
     <div class="tiles" id="tilesSite"></div>
     <h3>Sobre o projeto</h3>
     <div class="tiles" id="tilesProj"></div>
-    <h3>Dados do satélite</h3>
+    <h3>Dados do Peter</h3>
     <div class="tiles" id="tilesData"></div>
   </aside>
 
@@ -313,7 +313,7 @@ details.sec[open]>summary::after{content:"–"}
 "use strict";
 /* ================================================================== ícones */
 const ICONS={
-  sat:"M8 9h8v11H8zM8 13h8M8 16.5h8M12 9V5M10.2 4.2a2.5 2.5 0 0 1 3.6 0M8.6 2.8a4.6 4.6 0 0 1 6.8 0",
+  sat:"M12 6l7 3.5v8L12 21l-7-3.5v-8zM5 9.5l7 3.5 7-3.5M12 13v8M12 6V3M10.5 2.2h3",
   star:"M12 3l2.4 5.3 5.6.6-4.2 3.8 1.2 5.6L12 15.4 7 18.3l1.2-5.6L4 8.9l5.6-.6z",
   signature:"M3 17c3-1 4-8 6-8s0 7 2 7 3-5 5-5 1 4 5 3M3 21h18",
   rocket:"M12 2c3 2.2 5 6 5 10.5L15 16H9l-2-3.5C7 8 9 4.2 12 2zM9 16l-3 3 .8-5M15 16l3 3-.8-5M10.5 20h3M12 8.5h.01",
@@ -448,8 +448,8 @@ function simulate(){
   return o;
 }
 const SEGS=[["rampa","Na rampa"],["motor","Motor ligado"],["inercia","Subindo"],["queda","Sendo solto"],["paraquedas","De paraquedas"],["solo","No chão"]];
-const EVENTS=[["decolagem","Decolagem"],["queima","Fim da queima"],["apogeu","Ponto mais alto"],["paraquedas","Satélite solto"],["pouso","Pouso"]];
-const EVENT_DESC={decolagem:"O foguete sai da rampa levando o satélite.",queima:"O motor apaga e o foguete segue no embalo.",apogeu:"Lá em cima o ar é mais frio e a pressão é mais baixa.",paraquedas:"O satélite sai do foguete e o paraquedas abre.",pouso:"O satélite toca o chão, inteiro e com tudo gravado."};
+const EVENTS=[["decolagem","Decolagem"],["queima","Fim da queima"],["apogeu","Ponto mais alto"],["paraquedas","Peter solto"],["pouso","Pouso"]];
+const EVENT_DESC={decolagem:"O foguete sai da rampa levando o Peter.",queima:"O motor apaga e o foguete segue no embalo.",apogeu:"Lá em cima o ar é mais frio e a pressão é mais baixa.",paraquedas:"O Peter sai do foguete e o paraquedas abre.",pouso:"O Peter toca o chão, inteiro e com tudo gravado."};
 function idxAt(T,t){let lo=0,hi=T.length-1;while(lo<hi){const m=(lo+hi)>>1;if(T[m]<t)lo=m+1;else hi=m}return lo}
 function finish(o,source){
   /* acha as fases e calcula os números do voo; funciona para o exemplo e para um arquivo de verdade */
@@ -480,13 +480,13 @@ const STATS={
   tApogeu:{label:"Tempo até o topo",unit:"s",dec:1,spark:"alt",sub:()=>"da decolagem ao apogeu"},
   tempoVoo:{label:"Tempo de missão",unit:"s",dec:0,spark:"alt",sub:F=>{const s=Math.round(F.s.tempoVoo);return `${Math.floor(s/60)} min ${s%60} s no ar`}},
   velDescida:{label:"Descida de paraquedas",unit:"m/s",dec:1,spark:"vel",sub:F=>`${fmt(F.s.velDescida*3.6,0)} km/h`},
-  distPouso:{label:"Distância do pouso",unit:"m",dec:0,spark:null,sub:()=>"da rampa até onde o satélite caiu"},
+  distPouso:{label:"Distância do pouso",unit:"m",dec:0,spark:null,sub:()=>"da rampa até onde o Peter caiu"},
   tempMin:{label:"Temperatura mínima",unit:"°C",dec:1,spark:"temp",sub:()=>"lá no alto"},
   tempVar:{label:"Queda de temperatura",unit:"°C",dec:1,spark:"temp",sub:()=>"entre o chão e o topo"},
   humMax:{label:"Umidade máxima",unit:"%",dec:0,spark:"hum",sub:()=>"o ar mais úmido que ele encontrou"},
   batMin:{label:"Bateria no fim",unit:"V",dec:2,spark:"bat",sub:()=>"sobrou energia para o resgate"},
   pressaoMin:{label:"Pressão mínima",unit:"hPa",dec:1,spark:"press",sub:()=>"no ponto mais alto"},
-  tParaquedas:{label:"Satélite solto em",unit:"s",dec:1,spark:"acc",sub:()=>"depois da decolagem"},
+  tParaquedas:{label:"Peter solto em",unit:"s",dec:1,spark:"acc",sub:()=>"depois da decolagem"},
   leituras:{label:"Leituras gravadas",unit:"",dec:0,spark:null,sub:F=>`${fmt(F.t[F.t.length-1]-F.t[0],0)} s de gravação`}
 };
 const STAT_OPTS=Object.entries(STATS).map(([k,d])=>[k,d.label]);
@@ -524,38 +524,38 @@ function imgSrc(src){
 /* ================================================================== tipos de bloco */
 const STYLE_DEF={width:100,bg:"",bg2:"",gdir:135,color:"",chart:"",font:"",align:"left",pad:24,radius:null,scale:100,shadow:false,border:0,bcolor:"",hideM:false,hideD:false};
 const DEFS={
-  menu:{name:"Menu",group:"site",props:{logo:"Projeto CanSat",links:"Início, A missão, Dados, Equipe"},style:{pad:14}},
-  hero:{name:"Capa",group:"site",props:{eyebrow:"Missão CanSat · Projeto de faculdade",title:"Nosso satélite subiu 1 km. Aqui está tudo o que ele mediu.",subtitle:"Ele subiu dentro de um foguete, foi solto lá no alto e desceu de paraquedas, medindo temperatura, pressão e altitude o caminho todo.",button:"Ver os dados do satélite",image:"",overlay:55,art:"sat"},style:{pad:56}},
-  heading:{name:"Título",group:"site",props:{text:"O que o satélite mediu"},style:{pad:8}},
-  text:{name:"Texto",group:"site",props:{text:"Escreva aqui o que quiser contar sobre o satélite."},style:{pad:8}},
+  menu:{name:"Menu",group:"site",props:{logo:"Missão Peter",links:"Início, A missão, Dados, Equipe"},style:{pad:14}},
+  hero:{name:"Capa",group:"site",props:{eyebrow:"Missão Peter · Projeto de faculdade",title:"O Peter subiu 1 km. Aqui está tudo o que ele mediu.",subtitle:"O Peter é o nosso satélite em forma de cubo. Ele subiu dentro de um foguete, foi solto lá no alto e desceu de paraquedas, medindo temperatura, pressão e altitude o caminho todo.",button:"Ver os dados do Peter",image:"",overlay:55,art:"sat"},style:{pad:56}},
+  heading:{name:"Título",group:"site",props:{text:"O que o Peter mediu"},style:{pad:8}},
+  text:{name:"Texto",group:"site",props:{text:"Escreva aqui o que quiser contar sobre o Peter."},style:{pad:8}},
   image:{name:"Imagem",group:"site",props:{src:"preset:chute",caption:"",height:320,fit:"cover"},style:{pad:0}},
-  button:{name:"Botão",group:"site",props:{text:"Baixar os dados do satélite",link:"#",variant:"solid"},style:{pad:8}},
+  button:{name:"Botão",group:"site",props:{text:"Baixar os dados do Peter",link:"#",variant:"solid"},style:{pad:8}},
   divider:{name:"Divisória",group:"site",props:{},style:{pad:10}},
   spacer:{name:"Espaço",group:"site",props:{height:40},style:{pad:0}},
-  footer:{name:"Rodapé",group:"site",props:{text:"Projeto CanSat · 2026"},style:{pad:24,align:"center"}},
+  footer:{name:"Rodapé",group:"site",props:{text:"Missão Peter · 2026"},style:{pad:24,align:"center"}},
   signature:{name:"Assinatura",group:"proj",props:{pre:"Site desenhado por",name:"Bea",note:"cada cor, cada fonte e cada detalhe daqui",look:"hand"},style:{pad:28,align:"center"}},
-  team:{name:"Equipe",group:"proj",card:true,props:{title:"Quem fez o satélite",items:[{name:"Bea",role:"Design do site",photo:""},{name:"Seu nome",role:"Eletrônica e código",photo:""},{name:"Nome",role:"Estrutura do satélite",photo:""},{name:"Nome",role:"Paraquedas e resgate",photo:""}]},
+  team:{name:"Equipe",group:"proj",card:true,props:{title:"Quem fez o Peter",items:[{name:"Bea",role:"Design do site",photo:""},{name:"Seu nome",role:"Eletrônica e código",photo:""},{name:"Nome",role:"Estrutura do Peter",photo:""},{name:"Nome",role:"Paraquedas e resgate",photo:""}]},
     list:{key:"items",label:"Pessoas",fields:[["name","Nome"],["role","O que fez"],["photo","Foto","pic"]],blank:{name:"Nome",role:"Função",photo:""}},style:{pad:24}},
-  cards:{name:"Cartões",group:"proj",props:{title:"O que vai dentro do satélite",cols:3,mark:"num",items:[{title:"Barômetro",text:"Mede a pressão do ar. É dele que sai a altitude."},{title:"Termômetro",text:"Mostra o ar esfriando conforme o satélite sobe."},{title:"Sensor de umidade",text:"Mede quanta água tem no ar em cada altura."},{title:"Acelerômetro e giroscópio",text:"Sentem o empurrão da decolagem, o tranco do paraquedas e o balanço na descida."},{title:"Cartão de memória",text:"Grava tudo, dez vezes por segundo."},{title:"Bateria",text:"Mantém o satélite ligado da rampa até o resgate."}]},
+  cards:{name:"Cartões",group:"proj",props:{title:"O que vai dentro do Peter",cols:3,mark:"num",items:[{title:"Barômetro",text:"Mede a pressão do ar. É dele que sai a altitude."},{title:"Termômetro",text:"Mostra o ar esfriando conforme o Peter sobe."},{title:"Sensor de umidade",text:"Mede quanta água tem no ar em cada altura."},{title:"Acelerômetro e giroscópio",text:"Sentem o empurrão da decolagem, o tranco do paraquedas e o balanço na descida."},{title:"Cartão de memória",text:"Grava tudo, dez vezes por segundo."},{title:"Bateria",text:"Mantém o Peter ligado da rampa até o resgate."}]},
     list:{key:"items",label:"Cartões",fields:[["title","Título"],["text","Texto"]],blank:{title:"Novo cartão",text:"Escreva aqui"}},style:{pad:8}},
-  specs:{name:"Ficha técnica",group:"proj",card:true,props:{title:"Ficha técnica do satélite",items:[{k:"Formato",v:"Lata de 350 ml"},{k:"Tamanho",v:"66 × 115 mm"},{k:"Massa",v:"340 g"},{k:"Sensores",v:"Pressão, temperatura, umidade, movimento"},{k:"Leituras por segundo",v:"10"},{k:"Paraquedas",v:"40 cm de diâmetro"},{k:"Como sobe",v:"De carona num foguete"}]},
+  specs:{name:"Ficha técnica",group:"proj",card:true,props:{title:"Ficha técnica do Peter",items:[{k:"Formato",v:"Cubo"},{k:"Tamanho",v:"10 × 10 × 10 cm"},{k:"Massa",v:"340 g"},{k:"Sensores",v:"Pressão, temperatura, umidade, movimento"},{k:"Leituras por segundo",v:"10"},{k:"Paraquedas",v:"40 cm de diâmetro"},{k:"Como sobe",v:"De carona num foguete"}]},
     list:{key:"items",label:"Linhas",fields:[["k","Nome"],["v","Valor"]],blank:{k:"Item",v:"Valor"}},style:{pad:24}},
-  quote:{name:"Frase em destaque",group:"proj",props:{text:"A parte mais difícil não foi fazer subir. Foi fazer o satélite voltar inteiro e com tudo gravado.",author:"Equipe do CanSat"},style:{pad:32,align:"center"}},
+  quote:{name:"Frase em destaque",group:"proj",props:{text:"A parte mais difícil não foi fazer subir. Foi fazer o Peter voltar inteiro e com tudo gravado.",author:"Equipe do Peter"},style:{pad:32,align:"center"}},
   gallery:{name:"Galeria",group:"proj",props:{cols:3,height:200,items:[{src:"preset:launch",cap:"Saindo da rampa"},{src:"preset:stars",cap:"Lá no alto"},{src:"preset:chute",cap:"Descendo de paraquedas"}]},
     list:{key:"items",label:"Fotos",fields:[["src","Foto","pic"],["cap","Legenda"]],blank:{src:"preset:sky",cap:""}},style:{pad:0}},
-  faq:{name:"Perguntas",group:"proj",props:{title:"Perguntas frequentes",items:[{q:"O que é um CanSat?",a:"Um satélite do tamanho de uma lata de refrigerante. Ele sobe dentro de um foguete, é solto lá no alto e desce de paraquedas medindo tudo."},{q:"Até onde o satélite subiu?",a:"Mais ou menos 1 km. O número exato está nos dados acima."},{q:"Como os dados chegam aqui?",a:"Depois do pouso, a gente pluga o satélite no computador e o site lê tudo o que ficou gravado."},{q:"Por que a temperatura cai lá em cima?",a:"Quanto mais alto, mais fino é o ar e menos calor ele segura. Mais ou menos 6,5 °C a menos a cada quilômetro."}]},
+  faq:{name:"Perguntas",group:"proj",props:{title:"Perguntas frequentes",items:[{q:"Quem é o Peter?",a:"O nosso satélite: um cubo pequeno cheio de sensores. Ele sobe dentro de um foguete, é solto lá no alto e desce de paraquedas medindo tudo."},{q:"Até onde o Peter subiu?",a:"Mais ou menos 1 km. O número exato está nos dados acima."},{q:"Como os dados chegam aqui?",a:"Depois do pouso, a gente pluga o Peter no computador e o site lê tudo o que ficou gravado."},{q:"Por que a temperatura cai lá em cima?",a:"Quanto mais alto, mais fino é o ar e menos calor ele segura. Mais ou menos 6,5 °C a menos a cada quilômetro."}]},
     list:{key:"items",label:"Perguntas",fields:[["q","Pergunta"],["a","Resposta"]],blank:{q:"Nova pergunta?",a:"Resposta"}},style:{pad:24}},
-  countdown:{name:"Contagem",group:"proj",card:true,props:{title:"Faltam para o lançamento do satélite",date:"",done:"Lançado!"},style:{pad:24,align:"center"}},
+  countdown:{name:"Contagem",group:"proj",card:true,props:{title:"Faltam para o lançamento do Peter",date:"",done:"Lançado!"},style:{pad:24,align:"center"}},
   kpi:{name:"Número",group:"data",card:true,props:{label:"",stat:"apogeu",spark:true},style:{pad:20}},
-  line:{name:"Gráfico de linha",group:"data",card:true,props:{title:"Altitude do satélite",key:"alt",key2:"",range:"all",area:true,phases:true},style:{pad:22}},
+  line:{name:"Gráfico de linha",group:"data",card:true,props:{title:"Altitude do Peter",key:"alt",key2:"",range:"all",area:true,phases:true},style:{pad:22}},
   bar:{name:"Barras por fase",group:"data",card:true,props:{title:"Quanto tempo durou cada fase",metric:"dur"},style:{pad:22}},
   gauge:{name:"Medidor",group:"data",card:true,props:{title:"Meta de altura",stat:"apogeu",max:1000},style:{pad:22,align:"center"}},
-  replay:{name:"Replay da missão",group:"data",card:true,props:{title:"A viagem do satélite",speed:4},style:{pad:22}},
+  replay:{name:"Replay da missão",group:"data",card:true,props:{title:"A viagem do Peter",speed:4},style:{pad:22}},
   timeline:{name:"Fases da missão",group:"data",card:true,props:{title:"A missão, passo a passo",desc:{}},style:{pad:22}},
-  map:{name:"Trajetória",group:"data",card:true,props:{title:"Onde o satélite caiu",view:"top"},style:{pad:22}},
-  table:{name:"Tabela",group:"data",card:true,props:{title:"Leituras do satélite",cols:["alt","temp","press","hum"],step:1},style:{pad:22}},
+  map:{name:"Trajetória",group:"data",card:true,props:{title:"Onde o Peter caiu",view:"top"},style:{pad:22}},
+  table:{name:"Tabela",group:"data",card:true,props:{title:"Leituras do Peter",cols:["alt","temp","press","hum"],step:1},style:{pad:22}},
   status:{name:"Checklist",group:"data",card:true,props:{title:"A missão deu certo?"},style:{pad:22}},
-  connect:{name:"Carregar dados",group:"data",card:true,props:{title:"Abrir os dados do satélite",text:"Plugue o satélite no computador ou escolha o arquivo que ele gravou. O site desenha tudo sozinho.",button:"Carregar dados do satélite"},style:{pad:28,align:"center"}}
+  connect:{name:"Carregar dados",group:"data",card:true,props:{title:"Abrir os dados do Peter",text:"Plugue o Peter no computador ou escolha o arquivo que ele gravou. O site desenha tudo sozinho.",button:"Carregar dados do Peter"},style:{pad:28,align:"center"}}
 };
 const ALIGN_TYPES=["hero","heading","text","button","footer","kpi","gauge","image","quote","countdown","connect","signature"];
 const CHART_TYPES=["kpi","line","bar","gauge","replay","timeline","map","table","status","connect","countdown","cards","team","button","menu","quote","faq","signature"];
@@ -587,7 +587,7 @@ function sampleState(){
     newBlock("specs",{style:{width:50}}),
     newBlock("faq"),
     newBlock("signature"),
-    newBlock("footer",{props:{text:"Projeto CanSat · 2026 · Por enquanto os números são de uma missão simulada"}})
+    newBlock("footer",{props:{text:"Missão Peter · 2026 · Por enquanto os números são de uma missão simulada"}})
   ]};
 }
 function blankState(){const t=state?state.theme:sampleState().theme;return {theme:clone(t),blocks:[newBlock("menu"),newBlock("footer")]}}
@@ -773,7 +773,7 @@ function ed(b,f,tag,cls,e,opt){
   return `<${tag} class="${cls||""}"${a}>${escBr(v??"")}</${tag}>`;
 }
 const T="font-family:inherit;font-size:11px;fill:currentColor;fill-opacity:.62";
-const missing=k=>`<div class="miss">O dado “${esc(SERIES[k]?SERIES[k].label:k)}” não veio no arquivo do satélite.</div>`;
+const missing=k=>`<div class="miss">O dado “${esc(SERIES[k]?SERIES[k].label:k)}” não veio no arquivo do Peter.</div>`;
 const tRel=(F,t)=>t-F.tL;
 const sv=(F,k,i)=>F[k]?F[k][i]:NaN;
 function rangeIdx(F,range){
@@ -838,7 +838,7 @@ function rpPose(F,t,g){
   for(const s of F.seg)if(t>=s.t0&&t<s.t1)ph=s.name;if(t>=e.pouso)ph="No chão";
   return {x:px(dist(i)),y:py(hh(i)),ang,tr,h:hh(i),v:F.vel?F.vel[i]:NaN,tt:t-F.tL,ph,sat:t>=e.paraquedas,chute:t>=e.paraquedas&&t<e.pouso+.5,flame:t>=e.decolagem&&t<e.queima};
 }
-const SATM='<rect x="-6" y="-8" width="12" height="16" rx="2.5" style="fill:var(--c)"/><path d="M-6-3h12M-6 2h12" style="stroke:var(--surface)" stroke-width="1.4"/>';
+const SATM='<path d="M0-9 8-5v9L0 9l-8-5v-9z" style="fill:var(--c)"/><path d="M-8-5 0-1 8-5M0-1v10" style="stroke:var(--surface)" stroke-width="1.3" fill="none"/>';
 const ROCKET='<path d="M0-17c5 4 7 10 7 17v9h-14v-9c0-7 2-13 7-17z" style="fill:var(--c)"/><path d="M-7 3-12 11-7 9zM7 3 12 11 7 9z" style="fill:var(--accent)"/><circle cx="0" cy="-4" r="2.6" style="fill:var(--surface)"/>';
 function replayHTML(b,e,F){
   if(!F.alt)return ed(b,"title","h3","ch-title",e,{single:1})+missing("alt");
@@ -854,14 +854,14 @@ function replayHTML(b,e,F){
   const ap=F.iEv.apogeu;o+=`<text x="${(px(F.x?Math.hypot(F.x[ap],F.y[ap]):0)+14).toFixed(1)}" y="${(py(F.alt[ap]-g.g0)+4).toFixed(1)}" style="${T};fill-opacity:.85">ponto mais alto · ${fmt(F.s.apogeu,0)} m</text>`;
   const gj=esc(JSON.stringify({W:g.W,H:g.H,L:g.L,R:g.R,Tp:g.Tp,B:g.B,g0:g.g0,yh:g.yh,xh:g.xh}));
   const sp=[1,2,4,10].map(s=>`<button type="button" data-rpsp="${s}" class="${+b.props.speed===s?"on":""}">${s}×</button>`).join("");
-  return `${ed(b,"title","h3","ch-title",e,{single:1,ph:"Título"})}<div class="ch-sub" style="margin-bottom:12px">Aperte play: o satélite sobe dentro do foguete, é solto lá no alto e desce de paraquedas.</div>
+  return `${ed(b,"title","h3","ch-title",e,{single:1,ph:"Título"})}<div class="ch-sub" style="margin-bottom:12px">Aperte play: o Peter sobe dentro do foguete, é solto lá no alto e desce de paraquedas.</div>
   <div class="rp-read"><div><small>Tempo</small><b data-rv="t">${fmt(P.tt,1)} s</b></div><div><small>Altitude</small><b data-rv="h">${fmt(P.h,0)} m</b></div><div><small>Velocidade</small><b data-rv="v">${fmt(P.v,1)} m/s</b></div><div><small>Fase</small><b data-rv="ph">Ponto mais alto</b></div></div>
-  <svg class="svg rp-svg" viewBox="0 0 ${g.W} ${g.H}" data-g="${gj}" role="img" aria-label="Desenho da trajetória do satélite">${o}</svg>
+  <svg class="svg rp-svg" viewBox="0 0 ${g.W} ${g.H}" data-g="${gj}" role="img" aria-label="Desenho da trajetória do Peter">${o}</svg>
   <div class="rp-ctl"><button type="button" class="rp-btn" data-rp="play">${ic("play")}<span>Play</span></button><button type="button" class="rp-btn ghost" data-rp="restart">${ic("restart")}<span>Do começo</span></button><div class="rp-sp" data-speed="${+b.props.speed||4}">${sp}</div></div>`;
 }
 function mapHTML(b,e,F){
   const head=chartHead(b,e,b.props.view==="side"?"Visto de lado: distância e altura":"Visto de cima: da rampa até o pouso",null,null,"");
-  if(!F.x&&b.props.view!=="side")return head+`<div class="miss">O arquivo do satélite não tem GPS, então não dá para desenhar o mapa.</div>`;
+  if(!F.x&&b.props.view!=="side")return head+`<div class="miss">O arquivo do Peter não tem GPS, então não dá para desenhar o mapa.</div>`;
   const W=600,H=340,n=F.t.length,iL=F.iEv.decolagem,ix=pick(Math.max(0,iL-5),n-1,320);let o="";
   if(b.props.view==="side"){
     if(!F.alt)return head+missing("alt");
@@ -890,7 +890,7 @@ function mapHTML(b,e,F){
 }
 function initials(n){return String(n||"?").trim().split(/\s+/).slice(0,2).map(w=>w[0]||"").join("").toUpperCase()||"?"}
 function cdParts(date){const ms=new Date(date).getTime()-Date.now();if(!Number.isFinite(ms))return null;if(ms<=0)return "done";const s=Math.floor(ms/1000);return [Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60]}
-const SAT_ART=`<svg class="hero-art" viewBox="0 0 300 300" aria-hidden="true"><path d="M40 40 C 90 90, 110 150, 150 250" fill="none" style="stroke:currentColor;stroke-opacity:.22" stroke-width="2" stroke-dasharray="4 8"/><g style="fill:var(--accent)"><circle cx="58" cy="210" r="3"/><circle cx="250" cy="120" r="2.5"/><circle cx="235" cy="235" r="2"/><circle cx="70" cy="95" r="2"/></g><g class="sw"><defs><clipPath id="sc"><path d="M60 110a90 72 0 0 1 180 0z"/></clipPath></defs><g clip-path="url(#sc)"><rect x="60" y="38" width="180" height="72" style="fill:var(--c)"/><rect x="96" y="38" width="36" height="72" style="fill:var(--surface)"/><rect x="168" y="38" width="36" height="72" style="fill:var(--surface)"/></g><path d="M60 110a90 72 0 0 1 180 0z" fill="none" style="stroke:currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M62 110 136 196M238 110 164 196M114 110 142 196M186 110 158 196" style="stroke:currentColor;stroke-opacity:.6" stroke-width="2.5"/><path d="M150 196v-20" style="stroke:currentColor" stroke-width="3"/><circle cx="150" cy="172" r="5" style="fill:var(--accent);stroke:currentColor" stroke-width="2.5"/><rect x="122" y="196" width="56" height="84" rx="12" style="fill:var(--surface);stroke:currentColor" stroke-width="4"/><path d="M122 222h56M122 254h56" style="stroke:currentColor;stroke-opacity:.5" stroke-width="3"/><circle cx="150" cy="238" r="7" style="fill:var(--c)"/></g></svg>`;
+const SAT_ART=`<svg class="hero-art" viewBox="0 0 300 300" aria-hidden="true"><path d="M40 40 C 90 90, 110 150, 150 250" fill="none" style="stroke:currentColor;stroke-opacity:.22" stroke-width="2" stroke-dasharray="4 8"/><g style="fill:var(--accent)"><circle cx="58" cy="210" r="3"/><circle cx="250" cy="120" r="2.5"/><circle cx="235" cy="235" r="2"/><circle cx="70" cy="95" r="2"/></g><g class="sw"><defs><clipPath id="sc"><path d="M60 110a90 72 0 0 1 180 0z"/></clipPath></defs><g clip-path="url(#sc)"><rect x="60" y="38" width="180" height="72" style="fill:var(--c)"/><rect x="96" y="38" width="36" height="72" style="fill:var(--surface)"/><rect x="168" y="38" width="36" height="72" style="fill:var(--surface)"/></g><path d="M60 110a90 72 0 0 1 180 0z" fill="none" style="stroke:currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M62 110 136 196M238 110 164 196M114 110 142 196M186 110 158 196" style="stroke:currentColor;stroke-opacity:.6" stroke-width="2.5"/><path d="M150 196 200 221v58l-50 25-50-25v-58z" style="fill:var(--surface);stroke:currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M100 221l50 25 50-25M150 246v58" fill="none" style="stroke:currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M100 221l50-25 50 25-50 25z" style="fill:var(--c);fill-opacity:.35"/><path d="M112 247l26 13v20l-26-13z" style="fill:var(--c)"/><path d="M162 260l26-13v20l-26 13z" style="fill:var(--accent);fill-opacity:.8"/></g></svg>`;
 const R={
   signature(b,e){return `<div class="sig"><div class="sig-mono">${esc(initials(b.props.name).slice(0,1))}</div>${ed(b,"pre","div","sig-pre",e,{single:1,ph:"Site desenhado por"})}${ed(b,"name","div","sig-name "+(b.props.look==="clean"?"clean":"hand"),e,{single:1,ph:"Seu nome"})}${(b.props.note||e)?ed(b,"note","p","sig-note",e,{ph:"Uma frase sua (opcional)"}):""}<div class="sig-stars">${ic("star")}${ic("star")}${ic("star")}</div></div>`},
   menu(b,e){const links=String(b.props.links||"").split(",").map(s=>s.trim()).filter(Boolean);
@@ -926,7 +926,7 @@ const R={
     const sub=k2?`<div class="legend"><span><i style="background:var(--c)"></i>${esc(SERIES[k].label)} (${esc(SERIES[k].unit)})</span><span><i style="background:var(--accent)"></i>${esc(SERIES[k2].label)} (${esc(SERIES[k2].unit)})</span></div>`:`${esc(SERIES[k].label)} · ${esc(SERIES[k].unit)} · tempo desde a decolagem`;
     return chartHead(b,e,sub,k2?null:"máximo",k2?null:fmt(mx,SERIES[k].dec),SERIES[k].unit)+lineSVG(F,b.props)},
   bar(b,e){const F=FLIGHT,m=BAR_METRICS.find(x=>x[0]===b.props.metric)||BAR_METRICS[0],rows=phaseMetric(F,m[0]);
-    if(rows.every(r=>!Number.isFinite(r.v)))return ed(b,"title","h3","ch-title",e,{single:1})+`<div class="miss">Esse dado não veio no arquivo do satélite.</div>`;
+    if(rows.every(r=>!Number.isFinite(r.v)))return ed(b,"title","h3","ch-title",e,{single:1})+`<div class="miss">Esse dado não veio no arquivo do Peter.</div>`;
     const W=600,H=240,L=46,Rr=10,Tp=22,B=28,sc=niceScale(0,Math.max(...rows.map(r=>r.v||0)),4),y=v=>Tp+(sc.hi-v)/(sc.hi-sc.lo)*(H-Tp-B),bw=(W-L-Rr)/rows.length;
     let o=sc.ticks.map(t=>`<line x1="${L}" x2="${W-Rr}" y1="${y(t).toFixed(1)}" y2="${y(t).toFixed(1)}" style="stroke:currentColor;stroke-opacity:.1"/><text x="${L-8}" y="${(y(t)+4).toFixed(1)}" text-anchor="end" style="${T}">${fmt(t,tickDec(sc.step))}</text>`).join("");
     const top=rows.reduce((a,r,i)=>r.v>(rows[a].v||-1e9)?i:a,0);
@@ -943,7 +943,7 @@ const R={
     for(let t=F.ev.decolagem-1;t<=F.ev.pouso+.05;t+=st){const i=idxAt(F.t,t);rows.push(`<tr><td>${fmt(F.t[i]-F.tL,1)}</td>${cols.map(k=>`<td>${fmt(F[k][i],SERIES[k].dec)}</td>`).join("")}</tr>`)}
     return `${ed(b,"title","h3","ch-title",e,{single:1,ph:"Título"})}<div class="ch-sub">Uma linha a cada ${fmt(st,st<1?1:0)} s · role para ver tudo</div><div class="tbl" style="margin-top:12px"><table><thead><tr><th>Tempo (s)</th>${cols.map(k=>`<th>${esc(SERIES[k].label)} (${esc(SERIES[k].unit)})</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`},
   status(b,e){const F=FLIGHT,s=F.s,tt=k=>fmt(F.ev[k]-F.tL,1);
-    const items=[[true,"Satélite ligado e gravando",`decolou em T+${tt("decolagem")} s · ${fmt(s.acelMax,1)} g de empurrão`],[s.apogeu>0,`Subiu até ${fmt(s.apogeu,0)} m`,`T+${tt("apogeu")} s`],[F.ev.paraquedas>F.ev.apogeu-0.01,"Saiu do foguete e abriu o paraquedas",`T+${tt("paraquedas")} s`],
+    const items=[[true,"Peter ligado e gravando",`decolou em T+${tt("decolagem")} s · ${fmt(s.acelMax,1)} g de empurrão`],[s.apogeu>0,`Subiu até ${fmt(s.apogeu,0)} m`,`T+${tt("apogeu")} s`],[F.ev.paraquedas>F.ev.apogeu-0.01,"Saiu do foguete e abriu o paraquedas",`T+${tt("paraquedas")} s`],
       [!(s.velDescida>9),Number.isFinite(s.velDescida)?(s.velDescida>9?"Desceu rápido demais":"Desceu devagar"):"Descida",Number.isFinite(s.velDescida)?`${fmt(s.velDescida,1)} m/s`:"sem dado de velocidade"],[true,"Pousou inteiro",`T+${tt("pouso")} s`],[true,`Gravou ${fmt(s.leituras,0)} leituras`,"tudo salvo no cartão de memória"]];
     return ed(b,"title","h3","ch-title",e,{single:1,ph:"Título"})+`<ul class="chk">${items.map(([ok,t,d])=>`<li><i class="${ok?"":"no"}">${ic(ok?"check":"x",2.6)}</i><div><b>${esc(t)}</b><span>${esc(d)}</span></div></li>`).join("")}</ul>`},
   connect(b,e){return `<div class="cn-ic">${ic("connect")}</div>${ed(b,"title","h3","ch-title",e,{single:1,ph:"Título"})}${ed(b,"text","p","cn-t",e,{ph:"Texto"})}<button type="button" class="btn" data-load="1">${ed(b,"button","span","",e,{single:1,ph:"Texto do botão"})}</button>${FLIGHT.source!=="exemplo"?`<div class="src">Mostrando: ${esc(FLIGHT.source)}</div>`:""}`}
@@ -1102,7 +1102,7 @@ function themePanel(){
   <div class="sec"><h3>Cores</h3><div class="colors">${COLOR_KEYS.map(([k,l])=>F_.tcolor(l,"theme."+k,t[k])).join("")}</div>${F_.seg("Fundo da página","theme.pattern",t.pattern,PATTERNS)}</div>
   <div class="sec"><h3>Letras</h3>${F_.select("Fonte dos títulos","theme.hfont",t.hfont,fontOpts,k=>`font-family:${fstack(k)}`)}${F_.select("Fonte dos textos","theme.bfont",t.bfont,fontOpts,k=>`font-family:${fstack(k)}`)}${F_.range("Tamanho do texto","theme.base",t.base,13,22,1,"px")}${F_.seg("Peso dos títulos","theme.hweight",t.hweight,[[400,"Normal"],[700,"Forte"],[800,"Extra"]])}${F_.toggle("Títulos em MAIÚSCULAS","theme.upper",t.upper)}</div>
   <div class="sec"><h3>Formato</h3>${F_.range("Cantos arredondados","theme.radius",t.radius,0,40,1,"px")}${F_.range("Espaço entre blocos","theme.gap",t.gap,0,48,2,"px")}${F_.toggle("Ocupar a tela toda","theme.full",t.full)}${t.full?"":F_.range("Largura máxima do site","theme.maxw",t.maxw,720,1600,20,"px")}</div>
-  <div class="sec"><h3>Dados do satélite</h3><div class="note">${FLIGHT.source==="exemplo"?"Os gráficos estão usando uma <b>missão simulada</b>: um satélite que sobe 1 km. Quando o nosso satélite voar de verdade, carregue o arquivo dele aqui e tudo se redesenha.":`Mostrando o arquivo <b>${esc(FLIGHT.source)}</b>. Isso fica só nesta tela; o design não muda.`}</div><div class="acts"><button type="button" class="ib" data-act="csv">${ic("csv")}Abrir arquivo</button><button type="button" class="ib" data-act="sample"${FLIGHT.source==="exemplo"?" disabled":""}>${ic("reset")}Missão de exemplo</button></div></div>`;
+  <div class="sec"><h3>Dados do Peter</h3><div class="note">${FLIGHT.source==="exemplo"?"Os gráficos estão usando uma <b>missão simulada</b>: um satélite que sobe 1 km. Quando o Peter voar de verdade, carregue o arquivo dele aqui e tudo se redesenha.":`Mostrando o arquivo <b>${esc(FLIGHT.source)}</b>. Isso fica só nesta tela; o design não muda.`}</div><div class="acts"><button type="button" class="ib" data-act="csv">${ic("csv")}Abrir arquivo</button><button type="button" class="ib" data-act="sample"${FLIGHT.source==="exemplo"?" disabled":""}>${ic("reset")}Missão de exemplo</button></div></div>`;
 }
 function listEditor(b){
   const L=DEFS[b.type].list;if(!L)return "";const items=b.props[L.key]||[];
@@ -1113,7 +1113,7 @@ function blockPanel(b){
   const d=DEFS[b.type],s=b.style,t=state.theme,P="props.",S="style.",p=b.props;let c="";
   switch(b.type){
     case "menu":c=F_.text("Links do menu (separe por vírgula)",P+"links",p.links,"Início, Dados, Equipe");break;
-    case "hero":c=F_.image("Imagem de fundo",P+"image",p.image,true)+(p.image?F_.range("Escurecer a imagem",P+"overlay",p.overlay,0,90,5,"%"):"")+F_.seg("Desenho ao lado","props.art",p.art,[["sat","Satélite"],["rocket","Foguete"],["none","Nenhum"]]);break;
+    case "hero":c=F_.image("Imagem de fundo",P+"image",p.image,true)+(p.image?F_.range("Escurecer a imagem",P+"overlay",p.overlay,0,90,5,"%"):"")+F_.seg("Desenho ao lado","props.art",p.art,[["sat","Peter"],["rocket","Foguete"],["none","Nenhum"]]);break;
     case "image":c=F_.image("Qual imagem",P+"src",p.src,false)+F_.range("Altura",P+"height",p.height,120,700,10,"px")+F_.seg("Encaixe",P+"fit",p.fit,[["cover","Preencher"],["contain","Inteira"]]);break;
     case "button":c=F_.text("Link (começa com https://)",P+"link",p.link,"https://")+F_.seg("Estilo",P+"variant",p.variant,[["solid","Cheio"],["outline","Contorno"]]);break;
     case "signature":c=F_.seg("Estilo do nome",P+"look",p.look,[["hand","Escrita à mão"],["clean","Igual aos títulos"]]);break;
@@ -1129,8 +1129,8 @@ function blockPanel(b){
     case "replay":c=F_.seg("Velocidade inicial",P+"speed",p.speed,[[1,"1×"],[2,"2×"],[4,"4×"],[10,"10×"]]);break;
     case "map":c=F_.seg("Como mostrar",P+"view",p.view,[["top","De cima"],["side","De lado"]]);break;
     case "table":c=`<div class="f"><span class="fl">Colunas</span></div><div class="checks">${SERIES_KEYS.map(k=>`<label><input type="checkbox" data-check="props.cols" value="${k}"${(p.cols||[]).includes(k)?" checked":""}>${esc(SERIES[k].label)}</label>`).join("")}</div>`+F_.seg("Uma linha a cada",P+"step",p.step,[[.5,"0,5 s"],[1,"1 s"],[2,"2 s"],[5,"5 s"]]);break;
-    case "timeline":c=`<div class="note">Os horários vêm dos dados do satélite. As descrições embaixo de cada fase você muda direto no site.</div>`;break;
-    case "connect":c=`<div class="note">No “Ver site”, este botão abre o arquivo .csv que o satélite gravou e o site inteiro se redesenha com os dados de verdade.</div>`;break;
+    case "timeline":c=`<div class="note">Os horários vêm dos dados do Peter. As descrições embaixo de cada fase você muda direto no site.</div>`;break;
+    case "connect":c=`<div class="note">No “Ver site”, este botão abre o arquivo .csv que o Peter gravou e o site inteiro se redesenha com os dados de verdade.</div>`;break;
   }
   const widths=[[100,"Inteira"],[75,"¾"],[66,"⅔"],[50,"½"],[33,"⅓"],[25,"¼"]];
   const radiusDefault=(s.bg||d.card||b.type==="hero"||s.border)?t.radius:0;
@@ -1229,7 +1229,7 @@ inner.addEventListener("click",e=>{
   const load=e.target.closest("[data-load]");
   if(!editMode){if(load){$("#fileCsv").value="";$("#fileCsv").click()}return}
   if(e.target.closest("a"))e.preventDefault();
-  if(load&&!e.target.isContentEditable)toast("No “Ver site”, esse botão abre o arquivo do satélite.");
+  if(load&&!e.target.isContentEditable)toast("No “Ver site”, esse botão abre o arquivo do Peter.");
   const btn=e.target.closest(".tb button");const blk=e.target.closest(".blk");
   if(btn&&blk){if(btn.dataset.act!=="grip")blockAct(btn.dataset.act,blk.dataset.id);return}
   if(blk)select(blk.dataset.id);
@@ -1431,7 +1431,7 @@ async function buildExport(){
   ASSET_INLINE={};
   for(const id of ids){try{const bl=await (await fetch("/_blob/"+id)).blob();ASSET_INLINE[id]=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(bl)})}catch(e){}}
   const t=state.theme,fams=[...new Set([t.hfont,t.bfont,...state.blocks.map(b=>b.style.font).filter(Boolean)])].map(f=>"family="+f.replace(/ /g,"+")).join("&");
-  const logoB=state.blocks.find(b=>b.type==="menu");const title=(logoB&&logoB.props.logo)||"Site do satélite";
+  const logoB=state.blocks.find(b=>b.type==="menu");const title=(logoB&&logoB.props.logo)||"Site do Peter";
   const body=state.blocks.map(b=>blockHTML(b,false)).join("");ASSET_INLINE=null;
   const F=FLIGHT,fl={t:F.t,alt:F.alt,vel:F.vel,x:F.x,y:F.y,ev:F.ev,iEv:F.iEv,seg:F.seg,tL:F.tL,s:F.s};
   const js=`const FLIGHT=${JSON.stringify(fl)};\n${rpPose.toString()}\n(${siteRuntime.toString()})(document.querySelector(".site"),()=>FLIGHT,rpPose);`;
@@ -1441,7 +1441,7 @@ async function saveFile(name,data){
   if(downloads){try{await downloads.save({filename:name,data});toast("Arquivo salvo.")}catch(e){if(e&&e.code!=="declined")toast("Não deu para baixar aqui. Use “Copiar design”.")}return}
   if(!window.claude){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"text/plain"}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 }
-async function exportSite(){await saveFile("site-satelite.html",await buildExport());confetti()}
+async function exportSite(){await saveFile("site-do-peter.html",await buildExport());confetti()}
 $("#btnExport").addEventListener("click",exportSite);
 function copyDesign(){
   const json=JSON.stringify(state,null,1);
@@ -1462,7 +1462,7 @@ function openMenu(anchor){
   if(menuEl){closeMenu();return}
   const r=anchor.getBoundingClientRect(),phone=isPhone();
   menuEl=document.createElement("div");menuEl.className="menu";
-  menuEl.innerHTML=`<button data-m="help">${ic("help")}Como usar</button>${phone||!$("#btnExport").hidden?"":""}<hr>${(downloads||!window.claude)?`<button data-m="export">${ic("download")}Baixar o site (.html)</button><button data-m="json">${ic("file")}Baixar o design (.json)</button>`:""}<button data-m="share">${ic("upload")}Mandar o design para alguém</button><button data-m="copy">${ic("copy")}Copiar design</button><button data-m="paste">${ic("paste")}Colar design</button><hr><button data-m="csv">${ic("csv")}Abrir arquivo do satélite (.csv)</button>${FLIGHT.source!=="exemplo"?`<button data-m="sampleF">${ic("reset")}Voltar à missão de exemplo</button>`:""}<hr><button data-m="sample">${ic("reset")}Voltar ao site de exemplo</button><button data-m="blank">${ic("x")}Começar do zero</button>`;
+  menuEl.innerHTML=`<button data-m="help">${ic("help")}Como usar</button>${phone||!$("#btnExport").hidden?"":""}<hr>${(downloads||!window.claude)?`<button data-m="export">${ic("download")}Baixar o site (.html)</button><button data-m="json">${ic("file")}Baixar o design (.json)</button>`:""}<button data-m="share">${ic("upload")}Mandar o design para alguém</button><button data-m="copy">${ic("copy")}Copiar design</button><button data-m="paste">${ic("paste")}Colar design</button><hr><button data-m="csv">${ic("csv")}Abrir arquivo do Peter (.csv)</button>${FLIGHT.source!=="exemplo"?`<button data-m="sampleF">${ic("reset")}Voltar à missão de exemplo</button>`:""}<hr><button data-m="sample">${ic("reset")}Voltar ao site de exemplo</button><button data-m="blank">${ic("x")}Começar do zero</button>`;
   document.body.appendChild(menuEl);
   if(r.top>innerHeight/2){menuEl.style.bottom=(innerHeight-r.top+8)+"px"}else menuEl.style.top=(r.bottom+6)+"px";
   if(!phone)menuEl.style.left=Math.max(8,Math.min(innerWidth-menuEl.offsetWidth-8,r.right-menuEl.offsetWidth))+"px";
@@ -1481,12 +1481,12 @@ function confirmBox(title,text,ok,fn){openModal(`<h2>${esc(title)}</h2><p>${esc(
 let toastT=0;function toast(msg){let t=$(".toast");if(!t){t=document.createElement("div");t.className="toast";t.setAttribute("role","status");document.body.appendChild(t)}t.textContent=msg;clearTimeout(toastT);toastT=setTimeout(()=>t.remove(),3400)}
 function showWelcome(){
   const ph=isPhone(),cloud=!!window.claude;
-  openModal(`<div style="display:flex;align-items:center;gap:12px;margin-bottom:10px"><span class="brand-mark" style="width:46px;height:46px;font-size:24px">B</span><div><h2 style="margin:0">Oi, Bea!</h2><div style="color:var(--ui-muted);font-size:13px">Este estúdio foi feito só pra você.</div></div></div><p>Aqui você desenha o site do nosso satélite do jeitinho que quiser, sem escrever código. Cada cor, fonte e bloco é escolha sua.</p>
+  openModal(`<div style="display:flex;align-items:center;gap:12px;margin-bottom:10px"><span class="brand-mark" style="width:46px;height:46px;font-size:24px">B</span><div><h2 style="margin:0">Oi, Bea!</h2><div style="color:var(--ui-muted);font-size:13px">Este estúdio foi feito só pra você.</div></div></div><p>Aqui você desenha o site do Peter, o nosso satélite, do jeitinho que quiser, sem escrever código. Cada cor, fonte e bloco é escolha sua.</p>
   <div class="steps">
     <div class="step"><div class="ic">${ic("plus")}</div><div><b>Adicione blocos</b><span>${ph?"Toque em “Adicionar” lá embaixo e escolha. O bloco entra logo depois do que estiver selecionado.":"Arraste um bloco da coluna da esquerda para o site, ou clique nele."}</span></div></div>
     <div class="step"><div class="ic">${ic("hand")}</div><div><b>${ph?"Toque num bloco":"Clique num bloco"}</b><span>${ph?"Aparecem os botões para subir, descer, duplicar, excluir e “Ajustar” (cores, fontes, tamanhos, bordas, tudo).":"Os ajustes dele aparecem à direita. Com nada selecionado, você muda o site inteiro."}</span></div></div>
     <div class="step"><div class="ic">${ic("pencil")}</div><div><b>${ph?"Toque no texto e escreva":"Clique no texto e escreva"}</b><span>Qualquer texto do site muda direto.</span></div></div>
-    <div class="step"><div class="ic">${ic("sat")}</div><div><b>Os dados são de uma missão simulada</b><span>Um satélite de mentira que sobe 1 km. Depois do lançamento de verdade, os mesmos blocos mostram o que o nosso satélite mediu.</span></div></div>
+    <div class="step"><div class="ic">${ic("sat")}</div><div><b>Os dados são de uma missão simulada</b><span>Um satélite de mentira que sobe 1 km. Depois do lançamento de verdade, os mesmos blocos mostram o que o Peter mediu de verdade.</span></div></div>
     <div class="step"><div class="ic">${ic("star")}</div><div><b>Tem um tema e uma assinatura com o seu nome</b><span>Procure o “Tema da Bea” em Visual e o bloco “Assinatura” no fim do site.</span></div></div>
   </div>
   ${cloud?"":`<div class="note" style="margin-top:12px"><b>Importante:</b> o que você faz fica salvo neste aparelho. Quando quiser mostrar, toque em “Mais” → “Mandar o design para alguém”.</div>`}
@@ -1498,8 +1498,8 @@ async function shareDesign(){
   const json=JSON.stringify(state,null,1);
   try{
     const file=new File([json],"design-da-bea.json",{type:"application/json"});
-    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Design do site do satélite",text:"O design que eu fiz no Estúdio da Bea"});return}
-    if(navigator.share){await navigator.share({title:"Design do site do satélite",text:json});return}
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Design do site do Peter",text:"O design que eu fiz no Estúdio da Bea"});return}
+    if(navigator.share){await navigator.share({title:"Design do site do Peter",text:json});return}
   }catch(e){if(e&&e.name==="AbortError")return}
   copyDesign();
 }
