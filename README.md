@@ -11,9 +11,14 @@ O editor onde a **Bea** desenha o site do **Peter**, o nosso satélite em forma 
 - O design é um arquivo `.json`. É a partir dele que o app de verdade vai ser montado.
 - **Mais → Abrir arquivo do Peter (.csv)** carrega os dados reais que o Peter gravou, e o site inteiro se redesenha. O estúdio reconhece colunas como `tempo`/`ms`, `altitude`, `pressao`, `temperatura`, `umidade`, `ax`/`ay`/`az`, `bateria`, `lat`/`lon`.
 
+## Meus dados e desenho
+
+- **Visual → Meus dados → Criar um dado meu**: a Bea inventa um dado (nome, unidade, faixa de valores) e **desenha com o dedo** como ele muda durante a missão, ou digita os números. Ele aparece em todos os gráficos, números, medidores e na tabela, e vai junto no design (`custom`).
+- **Bloco Desenho**: desenho à mão livre direto no site, com as cores do tema ou qualquer outra.
+
 ## Blocos
 
-- **Estrutura:** menu, capa, título, texto, imagem, botão, divisória, espaço, rodapé.
+- **Estrutura:** menu, capa, título, texto, imagem, desenho, botão, divisória, espaço, rodapé.
 - **Sobre o projeto:** assinatura, equipe, cartões, ficha técnica, frase em destaque, galeria, perguntas, contagem regressiva.
 - **Dados do Peter:** número em destaque, gráfico de linha, barras por fase, medidor, replay da missão, fases da missão, trajetória, tabela, checklist, carregar dados.
 
